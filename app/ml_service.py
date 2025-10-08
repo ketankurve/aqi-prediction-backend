@@ -10,16 +10,19 @@ class PredictionInput(BaseModel):
     o3: float = Field(..., description="Ozone (μg/m³)")
     no2: float = Field(..., description="Nitrogen Dioxide (μg/m³)")
     so2: float = Field(..., description="Sulphur Dioxide (μg/m³)")
+    co: float = Field(..., description="Carbon Monoxide (μg/m³)")
+
 
     class Config:
         # Provides an example payload in the API documentation.
         json_schema_extra = {
             "example": {
-                "pm25": 55.5,
-                "pm10": 75.2,
-                "o3": 35.1,
-                "no2": 22.8,
-                "so2": 12.3,
+                "pm25": 232,
+                "pm10": 138,
+                "o3": 61,
+                "no2": 198,
+                "so2": 12,
+                "co": 51,
             }
         }
 
@@ -51,7 +54,7 @@ def predict_aqi(input_data: PredictionInput) -> float:
     input_df = pd.DataFrame([input_data.model_dump()])
     
     # IMPORTANT: Ensure this column order exactly matches the model's training data.
-    feature_order = ['pm25', 'pm10', 'o3', 'no2', 'so2']
+    feature_order = ['pm25', 'pm10', 'o3', 'no2', 'so2', 'co']
     input_df = input_df[feature_order]
     
     # Make the prediction

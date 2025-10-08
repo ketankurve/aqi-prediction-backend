@@ -46,6 +46,7 @@ async def ingest_data_for_city(city: str):
             "o3": iaqi.get("o3", {}).get("v"),
             "no2": iaqi.get("no2", {}).get("v"),
             "so2": iaqi.get("so2", {}).get("v"),
+            "co": iaqi.get("co", {}).get("v"),
             "last_api_update": data.get("time", {}).get("s")
         }
 
